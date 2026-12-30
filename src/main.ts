@@ -2,7 +2,7 @@ import './style.css'
 import { decode, encode } from '@msgpack/msgpack'
 
 const root = document.querySelector('main')!
-const button = document.querySelector('button')!
+const button = document.querySelector<HTMLButtonElement>('.controls button')!
 const status = document.querySelector('p')!
 const video = document.querySelector('video')!
 let session: AbortController | undefined
@@ -97,11 +97,20 @@ async function start() {
     if (!root.classList.contains('found')) message('扫描中，请对准完整定位图')
   } catch (error) {
     if (signal.aborted) return
+    if (error instanceof Error && error.message.startsWith('模型加载失败')) failure = error.message
     stop(error instanceof DOMException && cameraErrors[error.name] || failure, true)
   }
 }
 
-button.onclick = () => session ? stop() : void start()
+if (new URLSearchParams(location.search).has('preview')) {
+  root.classList.add('preview')
+  message('正在加载建筑模型…')
+  import('./model/preview').then(module => module.preview()).catch(() => {
+    message('模型预览失败，请检查 GLB 文件和浏览器 WebGL 支持。', true)
+  })
+} else {
+  button.onclick = () => session ? stop() : void start()
+}
 window.addEventListener('pagehide', () => { if (session) stop() })
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && session && video.srcObject) stop('页面已切到后台，摄像头已停止。')
