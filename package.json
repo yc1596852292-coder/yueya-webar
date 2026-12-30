@@ -1,0 +1,27 @@
+{
+  "name": "yueya-webar",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@msgpack/msgpack": "2.8.0",
+    "mind-ar": "1.2.5",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.160.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "overrides": {
+    "mind-ar": {
+      "canvas": "3.2.5",
+      "@vitejs/plugin-basic-ssl": "2.3.0"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="./moon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>月牙楼 WebAR · 定位测试</title>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <div id="view"><video muted autoplay playsinline></video></div>
+      <h1><img src="./moon.svg" alt="" width="26" height="26" />月牙楼 WebAR</h1>
+      <div class="guide" aria-hidden="true">
+        <svg viewBox="0 0 267 201" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 23V1H23M244 1H266V23M266 178V200H244M23 200H1V178"/>
+          <g class="drawing" stroke-width="1.2">
+            <circle cx="159" cy="77" r="28" fill="#f59260" stroke="none"/>
+            <path fill="#153e39" d="M47 66Q134 109 220 66V132Q134 175 47 132Z"/>
+            <path d="M47 72Q134 115 220 72M47 88Q134 131 220 88M47 94Q134 137 220 94M47 110Q134 153 220 110M47 116Q134 159 220 116M64 74V140M81 80V146M98 84V150M116 87V153M134 88V154M151 87V153M169 84V150M186 80V146M203 74V140"/>
+          </g>
+        </svg>
+      </div>
+      <div class="controls">
+        <p role="status">点击开始 AR，允许访问摄像头后对准定位图</p>
+        <button type="button">开始 AR</button>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+body {
+  margin: 0;
+  background: #102e2c;
+  color: #fffdf4;
+  font: 16px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+}
+main, #view { position: absolute; inset: 0; overflow: hidden; }
+main {
+  background: radial-gradient(ellipse at center, #23534c, transparent 75%),
+    linear-gradient(#ffffff06 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, #ffffff06 1px, transparent 1px) 0 0 / 32px 32px;
+}
+#view { isolation: isolate; }
+video { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+h1, .controls, .guide { position: absolute; left: 50%; transform: translateX(-50%); }
+h1 {
+  top: max(20px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 19px;
+  white-space: nowrap;
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 32px;
+  background: #0c2825bd;
+}
+.guide {
+  top: 45%;
+  transform: translate(-50%, -50%);
+  width: min(78vw, 52vh, 440px);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 3px #0004);
+}
+.live .drawing, .found .guide, canvas { display: none; }
+.tracking canvas { display: block; }
+.controls {
+  bottom: max(24px, env(safe-area-inset-bottom));
+  width: min(92%, 480px);
+  text-align: center;
+}
+p {
+  margin: 0 auto 18px;
+  padding: 9px 15px;
+  width: fit-content;
+  background: #0b2725dc;
+  border-radius: 14px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.found p { background: #126349ed; }
+.error p { background: #6c3024f5; }
+button {
+  width: min(100%, 300px);
+  min-height: 56px;
+  border: 0;
+  border-radius: 32px;
+  color: #122e29;
+  background: #ff9b68;
+  font: 650 18px system-ui, sans-serif;
+  cursor: pointer;
+}
+button::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 10px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.active button { background: #fffdf4; }
+.active button::before { border-radius: 2px; }
+@media (max-height: 520px) {
+  h1 { display: none; }
+  .guide { top: 32%; width: 46vh; }
+  .controls { bottom: 10px; }
+  p { margin-bottom: 8px; }
+  button { min-height: 44px; }
+}
